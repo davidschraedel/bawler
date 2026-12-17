@@ -1,0 +1,239 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Fraunces", Georgia, Cambria, serif;
+  --font-sans: "DM Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+
+  --color-cream: #FDF8F5;
+  --color-paper: #FFFDFB;
+  --color-rosewater: #F8EDEB;
+  --color-rosesand: #E7D3D0;
+  --color-blush: #F3C7CF;
+  --color-blush-soft: #FAE3E7;
+  --color-berry: #B5546C;
+  --color-mulberry: #8C3B50;
+  --color-mauve: #9C7380;
+  --color-mauve-soft: #D7BCC4;
+  --color-peach-rose: #E8B4A2;
+  --color-ink: #3B262D;
+  --color-ink-muted: #785D66;
+}
+
+@layer base {
+  html {
+    background-color: #FDF8F5;
+    color: #3B262D;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: #FDF8F5;
+    color: #3B262D;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-serif);
+    text-wrap: balance;
+  }
+
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  select:not(:disabled),
+  summary,
+  a[href],
+  label[for] {
+    cursor: pointer;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Soft Stripe-like flowing ambient gradient mesh (warm blush pink, rose, apricot, cream, subtle hint of pale mist) */
+@keyframes meshDriftA {
+  0%, 100% {
+    transform: translate3d(-3%, -2%, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(4%, 3%, 0) scale(1.07);
+  }
+}
+
+@keyframes meshDriftB {
+  0%, 100% {
+    transform: translate3d(3%, 2%, 0) scale(1.03);
+  }
+  50% {
+    transform: translate3d(-4%, -3%, 0) scale(0.97);
+  }
+}
+
+@keyframes meshDriftC {
+  0%, 100% {
+    transform: translate3d(0%, 3%, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(3%, -4%, 0) scale(1.08);
+  }
+}
+
+/* Whimsical flowing silk waves & dreamy aurora ribbons for Post-Cry confirmation */
+@keyframes waveGlideSlow {
+  0% {
+    transform: translate3d(0%, 0%, 0) scaleY(1);
+  }
+  50% {
+    transform: translate3d(-16%, 2.5%, 0) scaleY(1.06);
+  }
+  100% {
+    transform: translate3d(0%, 0%, 0) scaleY(1);
+  }
+}
+
+@keyframes waveGlideReverse {
+  0% {
+    transform: translate3d(-14%, 1%, 0) scaleY(1.04);
+  }
+  50% {
+    transform: translate3d(2%, -2.5%, 0) scaleY(0.96);
+  }
+  100% {
+    transform: translate3d(-14%, 1%, 0) scaleY(1.04);
+  }
+}
+
+@keyframes auroraBreathA {
+  0%, 100% {
+    transform: translate3d(-8%, -6%, 0) rotate(-6deg) scale(1);
+  }
+  33% {
+    transform: translate3d(9%, 4%, 0) rotate(5deg) scale(1.12);
+  }
+  66% {
+    transform: translate3d(-2%, 9%, 0) rotate(-3deg) scale(1.04);
+  }
+}
+
+@keyframes auroraBreathB {
+  0%, 100% {
+    transform: translate3d(8%, 5%, 0) rotate(6deg) scale(1.05);
+  }
+  50% {
+    transform: translate3d(-9%, -7%, 0) rotate(-8deg) scale(1.14);
+  }
+}
+
+@keyframes floatMote {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(0.92);
+    opacity: 0.25;
+  }
+  50% {
+    transform: translate3d(10px, -22px, 0) scale(1.15);
+    opacity: 0.7;
+  }
+}
+
+.silk-wave-a {
+  animation: meshDriftA 14s ease-in-out infinite;
+}
+
+.silk-wave-b {
+  animation: meshDriftB 17s ease-in-out infinite;
+}
+
+.silk-wave-c {
+  animation: meshDriftC 20s ease-in-out infinite;
+}
+
+.whimsy-wave-1 {
+  animation: waveGlideSlow 11s ease-in-out infinite;
+}
+
+.whimsy-wave-2 {
+  animation: waveGlideReverse 14s ease-in-out infinite;
+}
+
+.whimsy-wave-3 {
+  animation: waveGlideSlow 17s ease-in-out infinite;
+}
+
+.whimsy-aurora-a {
+  animation: auroraBreathA 12s ease-in-out infinite;
+}
+
+.whimsy-aurora-b {
+  animation: auroraBreathB 15s ease-in-out infinite;
+}
+
+.whimsy-mote {
+  animation: floatMote 7s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .silk-wave-a,
+  .silk-wave-b,
+  .silk-wave-c,
+  .whimsy-wave-1,
+  .whimsy-wave-2,
+  .whimsy-wave-3,
+  .whimsy-aurora-a,
+  .whimsy-aurora-b,
+  .whimsy-mote {
+    animation: none !important;
+  }
+}
+
+/* Lined stationery feel for the diary note textarea */
+.stationery-note {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent,
+    transparent 31px,
+    rgba(231, 211, 208, 0.55) 31px,
+    rgba(231, 211, 208, 0.55) 32px
+  );
+  line-height: 32px;
+}
+
+.pb-safe {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+}
+
+/* One-Page Printable Reflection / Therapist Summary */
+@media print {
+  @page {
+    size: letter portrait;
+    margin: 0.5in;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #24181C !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only-sheet {
+    position: static !important;
+    inset: auto !important;
+    background: #ffffff !important;
+    box-shadow: none !important;
+    border: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    max-width: 100% !important;
+    width: 100% !important;
+    overflow: visible !important;
+    page-break-inside: avoid;
+  }
+}
